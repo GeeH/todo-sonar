@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Todo App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="todo-app">
+                    <header>
+                        <h1><i class="fas fa-check-circle"></i> Fun Todo App</h1>
+                        <p>Get things done, one item at a time!</p>
+                    </header>
+
+                    <div class="todo-form">
+                        <form id="add-todo-form">
+                            <div class="input-group mb-3">
+                                <input type="text" id="todo-title" class="form-control" placeholder="What needs to be done?" required>
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="todo-description" class="form-control" placeholder="Description (optional)"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <select id="todo-priority" class="form-select">
+                                    <option value="1">Low Priority</option>
+                                    <option value="2" selected>Normal Priority</option>
+                                    <option value="3">High Priority</option>
+                                </select>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="todo-filters">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary active" data-filter="all">All</button>
+                            <button type="button" class="btn btn-outline-primary" data-filter="active">Active</button>
+                            <button type="button" class="btn btn-outline-primary" data-filter="completed">Completed</button>
+                        </div>
+                    </div>
+
+                    <div class="todo-list-container">
+                        <ul id="todo-list" class="todo-list"></ul>
+                    </div>
+
+                    <div class="todo-stats">
+                        <span id="items-left">0 items left</span>
+                        <button id="clear-completed" class="btn btn-sm btn-outline-danger">Clear completed</button>
+                    </div>
+                </div>
+
+                <div class="todo-info mt-4">
+                    <p>Drag and drop to reorder items</p>
+                    <p>Double-click to edit an item</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Todo Item Template -->
+    <template id="todo-item-template">
+        <li class="todo-item" data-id="">
+            <div class="todo-item-view">
+                <div class="todo-checkbox">
+                    <input type="checkbox" class="form-check-input">
+                </div>
+                <div class="todo-content">
+                    <h5 class="todo-title"></h5>
+                    <p class="todo-description"></p>
+                    <span class="todo-priority-badge"></span>
+                </div>
+                <div class="todo-actions">
+                    <button class="btn btn-sm btn-edit" title="Edit">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-delete" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="btn btn-sm btn-drag" title="Drag to reorder">
+                        <i class="fas fa-grip-lines"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="todo-item-edit">
+                <form class="edit-form">
+                    <div class="mb-2">
+                        <input type="text" class="form-control edit-title" placeholder="Title" required>
+                    </div>
+                    <div class="mb-2">
+                        <textarea class="form-control edit-description" placeholder="Description"></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <select class="form-select edit-priority">
+                            <option value="1">Low Priority</option>
+                            <option value="2">Normal Priority</option>
+                            <option value="3">High Priority</option>
+                        </select>
+                    </div>
+                    <div class="edit-actions">
+                        <button type="submit" class="btn btn-sm btn-success">Save</button>
+                        <button type="button" class="btn btn-sm btn-secondary btn-cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </li>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.14.0/Sortable.min.js"></script>
+    <script src="js/confetti.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
